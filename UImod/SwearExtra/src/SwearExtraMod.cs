@@ -1,5 +1,5 @@
-// SwearExtra 1.3
-// N — только твоя фраза (ваниль глушится) + субтитр с текстом.
+// SwearExtra 1.4
+// N — только твоя фраза: ванильный звук глушится, ванильные субтитры скрываются.
 
 using System;
 using System.Collections.Generic;
@@ -20,11 +20,11 @@ namespace SwearExtra
         public override string ID { get { return "SwearExtra"; } }
         public override string Name { get { return "Swear Extra"; } }
         public override string Author { get { return "Admin"; } }
-        public override string Version { get { return "1.3"; } }
+        public override string Version { get { return "1.4"; } }
         public override Game SupportedGames { get { return Game.MySummerCar_And_MyWinterCar; } }
         public override string Description
         {
-            get { return "Фразы на N + субтитры. Mods\\Assets\\SwearExtra\\"; }
+            get { return "Фразы на N: свои звук+субтитры, ванильные скрыты. Mods\\Assets\\SwearExtra\\"; }
         }
 
         private KeyCode _swearKey = KeyCode.N;
@@ -44,6 +44,12 @@ namespace SwearExtra
         private float _subUntil = -1f;
         private bool _playing;
         private int _muteFrames;
+
+        // Ванильные субтитры (TextMesh / Canvas) — скрываем на время своей фразы
+        private TextMesh _gameSubs;
+        private readonly List<Renderer> _gameSubRenderers = new List<Renderer>();
+        private readonly List<GameObject> _subHolders = new List<GameObject>();
+        private int _lastSubLen = -1;
 
         public override void ModSetup()
         {
@@ -76,7 +82,7 @@ namespace SwearExtra
             EnsureAudio();
             Scan();
             _loaded = true;
-            ModConsole.Print("[SwearExtra] v1.3 | звуков: " + _all.Count);
+            ModConsole.Print("[SwearExtra] v1.4 | звуков: " + _all.Count);
         }
 
         private void BuildSubtitleMap()
@@ -177,30 +183,141 @@ namespace SwearExtra
         {
             try
             {
+                // Страховка: если ванильная озвучка идёт через PlayAudioOnPlayer / глобальный источник
+                GameObject pao = GameObject.Find("PlayAudioOnPlayer");
+                if (pao != null)
+                    StopSources(pao.GetComponentsInChildren<AudioSource>(true));
+
                 GameObject player = GameObject.Find("PLAYER");
                 if (player != null)
-                {
-                    AudioSource[] sources = player.GetComponentsInChildren<AudioSource>(true);
-                    for (int i = 0; i < sources.Length; i++)
-                    {
-                        AudioSource a = sources[i];
-                        if (a == null || a == _src || !a.isPlaying || a.loop) continue;
-                        if (a.clip != null && a.clip.length > 8f) continue;
-                        a.Stop();
-                    }
-                }
+                    StopSources(player.GetComponentsInChildren<AudioSource>(true));
+
                 GameObject cam = GameObject.Find("PLAYER/Pivot/AnimPivot/Camera/FPSCamera");
                 if (cam != null)
+                    StopSources(cam.GetComponentsInChildren<AudioSource>(true));
+            }
+            catch { }
+        }
+
+        private void StopSources(AudioSource[] sources)
+        {
+            if (sources == null) return;
+            for (int i = 0; i < sources.Length; i++)
+            {
+                AudioSource a = sources[i];
+                if (a == null || a == _src || !a.isPlaying || a.loop) continue;
+                if (a.clip != null && a.clip.length > 8f) continue;
+                a.Stop();
+            }
+        }
+
+        private void FindGameSubtitles()
+        {
+            _gameSubs = null;
+            _gameSubRenderers.Clear();
+            _subHolders.Clear();
+
+            // 1) Ищем по известным путям (MSC / MWC)
+            string[] paths =
+            {
+                "GUI/Indicators/Subtitles",
+                "GUI/Subtitles",
+                "Subtitles",
+                "PLAYER/Pivot/AnimPivot/Camera/FPSCamera/Subtitles"
+            };
+            for (int i = 0; i < paths.Length; i++)
+            {
+                GameObject go = GameObject.Find(paths[i]);
+                if (go == null) continue;
+                TextMesh tm = go.GetComponent<TextMesh>();
+                if (tm != null && _gameSubs == null) _gameSubs = tm;
+                CacheSubRenderer(go);
+            }
+
+            // 2) Перебор всех TextMesh с именем subtitle
+            TextMesh[] meshes = UnityEngine.Object.FindObjectsOfType<TextMesh>();
+            for (int i = 0; i < meshes.Length; i++)
+            {
+                if (meshes[i] == null) continue;
+                if (!meshes[i].gameObject.name.ToLower().Contains("subtitle")) continue;
+                if (_gameSubs == null) _gameSubs = meshes[i];
+                CacheSubRenderer(meshes[i].gameObject);
+            }
+
+            // 3) Любой UI-компонент (CanvasRenderer/TMP) на объекте с именем subtitle
+            //    берём через базовые Component — без зависимости от TMPro
+            try
+            {
+                Component[] comps = UnityEngine.Object.FindObjectsOfType<Component>();
+                for (int i = 0; i < comps.Length; i++)
                 {
-                    AudioSource[] cs = cam.GetComponentsInChildren<AudioSource>(true);
-                    for (int i = 0; i < cs.Length; i++)
-                    {
-                        AudioSource a = cs[i];
-                        if (a == null || a == _src || !a.isPlaying || a.loop) continue;
-                        if (a.clip != null && a.clip.length > 8f) continue;
-                        a.Stop();
-                    }
+                    if (comps[i] == null) continue;
+                    GameObject go = comps[i].gameObject;
+                    if (!go.name.ToLower().Contains("subtitle")) continue;
+                    Type t = comps[i].GetType();
+                    string tn = t.Name;
+                    if (tn == "TextMeshProUGUI" || tn == "Text" || tn == "MeshTextCoUpdater")
+                        CacheSubRenderer(go);
                 }
+            }
+            catch { }
+
+            Log("FindGameSubtitles: tm=" + (_gameSubs != null) + " holders=" + _subHolders.Count);
+        }
+
+        private void CacheSubRenderer(GameObject go)
+        {
+            if (go == null) return;
+            Renderer r = go.GetComponent<Renderer>();
+            if (r != null && !_gameSubRenderers.Contains(r)) _gameSubRenderers.Add(r);
+            if (!_subHolders.Contains(go)) _subHolders.Add(go);
+        }
+
+        // Прячем ванильные субтитры на время своей фразы
+        private void SuppressGameSubtitles()
+        {
+            try
+            {
+                if (_gameSubs == null && _subHolders.Count == 0)
+                    FindGameSubtitles();
+
+                if (_gameSubs != null && _gameSubs.text.Length > 0)
+                {
+                    _lastSubLen = _gameSubs.text.Length;
+                    _gameSubs.text = "";
+                }
+
+                // Если игра пересоздала объект/включила его — глушим отображение целиком
+                for (int i = 0; i < _subHolders.Count; i++)
+                {
+                    GameObject go = _subHolders[i];
+                    if (go == null) continue;
+                    if (go.activeSelf) go.SetActive(false);
+                }
+                for (int i = 0; i < _gameSubRenderers.Count; i++)
+                {
+                    Renderer r = _gameSubRenderers[i];
+                    if (r != null && r.enabled) r.enabled = false;
+                }
+            }
+            catch { }
+        }
+
+        private void RestoreGameSubtitles()
+        {
+            try
+            {
+                for (int i = 0; i < _subHolders.Count; i++)
+                {
+                    GameObject go = _subHolders[i];
+                    if (go != null && !go.activeSelf) go.SetActive(true);
+                }
+                for (int i = 0; i < _gameSubRenderers.Count; i++)
+                {
+                    Renderer r = _gameSubRenderers[i];
+                    if (r != null && !r.enabled) r.enabled = true;
+                }
+                _lastSubLen = -1;
             }
             catch { }
         }
@@ -212,7 +329,10 @@ namespace SwearExtra
             if (_playing)
             {
                 if (_src != null && _src.isPlaying)
+                {
                     MuteVanillaVoices();
+                    SuppressGameSubtitles();
+                }
                 else if (Time.time >= _subUntil)
                     StopPhrase();
             }
@@ -221,6 +341,7 @@ namespace SwearExtra
             {
                 _muteFrames--;
                 MuteVanillaVoices();
+                SuppressGameSubtitles();
             }
 
             if (!Input.GetKeyDown(_swearKey)) return;
@@ -254,6 +375,8 @@ namespace SwearExtra
                 EnsureAudio();
                 _muteFrames = 12;
                 MuteVanillaVoices();
+                FindGameSubtitles();
+                SuppressGameSubtitles();
 
                 if (_src.isPlaying) _src.Stop();
                 _src.clip = clip;
@@ -276,6 +399,7 @@ namespace SwearExtra
             _playing = false;
             _currentSub = "";
             _subUntil = -1f;
+            RestoreGameSubtitles();
         }
 
         private void OnGui()
