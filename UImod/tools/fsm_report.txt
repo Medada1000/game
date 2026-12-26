@@ -1,0 +1,17 @@
+FSM on PLAYER : fsmName=None
+   fields: m_Enabled,m_GameObject,m_Name,m_Script,object_reader
+FSM on PLAYER : fsmName=None
+   fields: m_Enabled,m_GameObject,m_Name,m_Script,object_reader
+FSM on PLAYER : fsmName=None
+   fields: m_Enabled,m_GameObject,m_Name,m_Script,object_reader
+FSM on PLAYER : fsmName=None
+   fields: m_Enabled,m_GameObject,m_Name,m_Script,object_reader
+FSM on PLAYER : fsmName=None
+   fields: m_Enabled,m_GameObject,m_Name,m_Script,object_reader
+FSM on PLAYER : fsmName=None
+   fields: m_Enabled,m_GameObject,m_Name,m_Script,object_reader
+FSM on PLAYER : fsmName=None
+   fields: m_Enabled,m_GameObject,m_Name,m_Script,object_reader
+FSM on PLAYER : fsmName=None
+   fields: m_Enabled,m_GameObject,m_Name,m_Script,object_reader
+PLAYER FSMs: 8

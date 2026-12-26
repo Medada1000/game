@@ -1,0 +1,91 @@
+file: level0 SerializedFile
+file: level1 SerializedFile
+file: level2 SerializedFile
+file: level3 SerializedFile
+file: mainData SerializedFile
+file: resources.assets SerializedFile
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file: sharedassets0.assets SerializedFile
+file: sharedassets1.assets SerializedFile
+file:  EndianBinaryReader_Streamable
+file: sharedassets2.assets SerializedFile
+file:  EndianBinaryReader_Streamable
+file: sharedassets3.assets SerializedFile
+file:  EndianBinaryReader_Streamable
+file: sharedassets4.assets SerializedFile
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file:  EndianBinaryReader_Streamable
+file: unity default resources SerializedFile
+file: unity_builtin_extra SerializedFile
+
+=== level2 externals ===
+  ext: sharedassets0.assets
+  ext: sharedassets3.assets
+  ext: unity default resources
+  ext: sharedassets2.assets
+  ext: sharedassets1.assets
+first external: sharedassets0.assets
+=== FPSCamera path=24026 ===
+   MB 110882 -> GlobalFog @ Assembly-CSharp-firstpass.dll
+   MB 110874 -> CameraFog @ Assembly-CSharp.dll
+   MB 110880 -> ScreenOverlay @ Assembly-CSharp-firstpass.dll
+   MB 110879 -> Fisheye @ Assembly-CSharp-firstpass.dll
+   MB 110877 -> PlayMakerFSM @ PlayMaker.dll
+   MB 110876 -> PlayMakerFSM @ PlayMaker.dll
+   MB 110878 -> PlayMakerFSM @ PlayMaker.dll
+   MB 110884 -> PlayMakerFSM @ PlayMaker.dll
+   MB 110883 -> BloomOptimized @ Assembly-CSharp-firstpass.dll
+   MB 110875 -> SunShafts @ Assembly-CSharp-firstpass.dll
+   MB 110881 -> Antialiasing @ Assembly-CSharp-firstpass.dll
+   MB 110885 -> VignetteAndChromaticAberration @ Assembly-CSharp-firstpass.dll
+   MB 110886 -> PlayMakerFSM @ PlayMaker.dll
+   MB 110887 -> ScreenOverlay @ Assembly-CSharp-firstpass.dll
+   MB 110888 -> ContrastEnhance @ Assembly-CSharp-firstpass.dll
+   MB 110890 -> VignetteAndChromaticAberration @ Assembly-CSharp-firstpass.dll
+   MB 110889 -> PlayMakerFSM @ PlayMaker.dll
+   MB 110891 -> Tonemapping @ Assembly-CSharp-firstpass.dll

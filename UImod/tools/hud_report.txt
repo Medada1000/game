@@ -1,0 +1,72 @@
+=== PLAYER subtree ===
+PLAYER           layer=20  pos=(-11.19,0.00,13.09) | 4, 143, ?mb, NappiVakoilu, ?mb, ?mb, ?mb, ?mb, ?mb, ?mb, ?mb, ?mb, ?mb, ?mb
+  PlayerElecShock  layer=0   pos=(-0.00,0.00,0.63) | 4, 82, ?mb
+    Spotlight        layer=0   pos=(-0.00,0.00,0.00) | 4, 108
+    mesh             layer=0   pos=(0.00,0.00,0.00) | 4, MeshFilter[puke02], 23
+  PeeSound         layer=0   pos=(0.00,-0.27,0.76) | 4, 82
+  BehindSpawner    layer=0   pos=(0.00,2.00,-2.00) | 4, ?mb
+  Pivot            layer=0   pos=(0.00,-0.30,0.00) | 4
+    AnimPivot        layer=0   pos=(0.00,0.00,0.00) | 4
+      Camera           layer=0   pos=(0.00,0.30,0.00) | 4
+        FPSCamera        layer=20  pos=(0.00,1.40,0.00) | 4, ?mb, ?mb, ?mb
+        Ax               layer=20  pos=(0.00,0.86,-0.10) | 4, 54, ?mb
+  Flies            layer=0   pos=(0.00,1.00,0.00) | 4, ?mb
+    FlyTarget1       layer=0   pos=(0.00,-1.00,0.00) | 4
+    FlyTarget2       layer=0   pos=(0.00,-1.00,0.00) | 4
+    FlyTarget3       layer=0   pos=(0.00,-1.00,0.00) | 4
+    FlyTarget4       layer=0   pos=(0.00,-1.00,0.00) | 4
+    FlyTarget5       layer=0   pos=(0.00,-1.00,0.00) | 4
+    FlyTarget6       layer=0   pos=(0.00,-1.00,0.00) | 4
+    MosquitoTarget7  layer=0   pos=(0.00,-1.00,0.00) | 4
+    Fly1             layer=0   pos=(0.00,-1.00,0.00) | 4, ?mb
+      Audio            layer=0   pos=(0.00,0.00,0.00) | 4, 82, MeshFilter[fighter_giveup02], 23
+    Fly2             layer=0   pos=(0.00,-1.00,0.00) | 4, ?mb
+      Audio            layer=0   pos=(0.00,0.00,0.00) | 4, 82, MeshFilter[fighter_giveup02], 23
+    Fly3             layer=0   pos=(0.00,-1.00,0.00) | 4, ?mb
+      Audio            layer=0   pos=(0.00,0.00,0.00) | 4, 82, MeshFilter[fighter_giveup02], 23
+    Fly4             layer=0   pos=(0.00,-1.00,0.00) | 4, ?mb
+      Audio            layer=0   pos=(0.00,0.00,0.00) | 4, 82, MeshFilter[fighter_giveup02], 23
+    Fly5             layer=0   pos=(0.00,-1.00,0.00) | 4, ?mb
+      Audio            layer=0   pos=(0.00,0.00,0.00) | 4, 82, MeshFilter[fighter_giveup02], 23
+    Fly6             layer=0   pos=(0.00,-1.00,0.00) | 4, ?mb
+      Audio            layer=0   pos=(0.00,0.00,0.00) | 4, 82, MeshFilter[fighter_giveup02], 23
+    Mosquito         layer=0   pos=(0.00,-1.00,0.00) | 4, ?mb
+      Audio            layer=0   pos=(0.00,0.00,0.00) | 4, 82, MeshFilter[fighter_giveup02], 23
+  Rain             layer=0   pos=(0.00,0.00,0.00) | 4, ?mb, ?mb, ?mb
+    Particle         layer=0   pos=(0.00,4.00,5.00) | 4, 15, 12, 26, 3531, ?mb
+    ParticleOld      layer=0   pos=(0.00,4.00,15.00) | 4, 15, 12, 26
+  Swimming         layer=0   pos=(0.00,0.00,0.00) | 4, ?mb, ?mb
+    SwimSlow         layer=0   pos=(0.00,0.00,0.00) | 4, 82
+    SwimFast         layer=0   pos=(0.00,0.00,0.00) | 4, 82
+  WalkingSounds    layer=20  pos=(0.00,0.00,0.00) | 4, ?mb, ?mb, ?mb
+
+=== GUI/HUD subtree ===
+GUI              layer=0   pos=(0.00,0.00,0.00) | 4
+  CAM              layer=14  pos=(0.00,0.55,-0.37) | 4, Camera
+  PartsOrder       layer=0   pos=(0.00,0.00,0.00) | 4
+  Crosshair        layer=0   pos=(0.50,0.50,0.00) | 4, 131
+  Icons            layer=0   pos=(0.00,0.00,0.00) | 4, ?mb
+    GUITexture       layer=0   pos=(0.50,0.50,0.00) | 4, 131
+  Indicators       layer=0   pos=(0.00,-7.32,0.00) | 4
+    Mode             layer=14  pos=(12.00,16.60,0.00) | 4, MeshFilter[puke02], 23
+    Fluids           layer=14  pos=(0.00,0.36,0.00) | 4
+    Partname         layer=14  pos=(0.00,0.21,0.00) | 4, 23, TextMesh['PART NAME'], ?mb
+    Interaction      layer=14  pos=(0.00,7.10,0.00) | 4, 23, TextMesh['INTERACTION'], ?mb
+    RallyCountdown   layer=14  pos=(0.00,16.60,0.00) | 4, 23, TextMesh['5'], ?mb
+    Gear             layer=14  pos=(12.00,0.21,0.00) | 4, 23, TextMesh['n'], ?mb
+    Subtitles        layer=14  pos=(0.00,-0.30,0.00) | 4, 23, TextMesh[''], ?mb
+  HUD              layer=0   pos=(1.81,0.00,0.00) | 4, ?mb
+    Mortal           layer=0   pos=(-11.50,10.00,0.00) | 4
+    Day              layer=0   pos=(-11.50,9.60,0.00) | 4
+    Hunger           layer=0   pos=(-11.50,8.80,0.00) | 4
+    Thrist           layer=0   pos=(-11.50,9.20,0.00) | 4
+    Stress           layer=0   pos=(-11.50,8.40,0.00) | 4
+    Urine            layer=0   pos=(-11.50,8.00,0.00) | 4
+    Fatigue          layer=0   pos=(-11.50,7.60,0.00) | 4
+    Dirty            layer=0   pos=(-11.50,7.20,0.00) | 4
+    Money            layer=0   pos=(-11.50,6.80,0.00) | 4
+    FPS              layer=0   pos=(10.44,10.00,0.00) | 4
+    Jailtime         layer=0   pos=(-11.50,6.40,0.00) | 4
+    DRMpink          layer=14  pos=(-12.34,7.99,0.12) | 4, MeshFilter[puke02], 23
+    Clutch           layer=0   pos=(-11.50,6.40,0.00) | 4
+    Clutch 1         layer=0   pos=(-11.50,6.00,0.00) | 4

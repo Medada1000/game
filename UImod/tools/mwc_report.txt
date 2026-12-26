@@ -1,0 +1,97 @@
+=== CAMERAS ===
+HandCamera depth=2.0  ortho=False | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+CameraNews1 depth=0.0  ortho=False | parent: ?
+Camera   depth=5.0  ortho=False | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+RightSideMirrorCam depth=0.0  ortho=False | parent: ?
+CameraTV depth=10.0 ortho=False | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+CAM      depth=0.0  ortho=False | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+CAM      depth=2.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+RallyTVOnboardCam depth=1.0  ortho=False | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+Cam      depth=0.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+CAM      depth=4.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+CameraNews2 depth=0.0  ortho=False | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+Camera   depth=0.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+cam      depth=1.0  ortho=False | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+ScreenCam depth=0.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+Camera   depth=0.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+RearViewMirrorCam depth=0.0  ortho=False | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+CameraATM depth=0.0  ortho=True  | parent: ?
+RaceTVFeedCam depth=1.0  ortho=False | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+FPSCamera depth=1.0  ortho=False | parent: ?
+RallyTVFeedCam depth=1.0  ortho=False | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+CAM      depth=2.0  ortho=True  | parent: ?
+LeftSideMirrorCam depth=0.0  ortho=False | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+CAM      depth=0.0  ortho=False | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+Cam      depth=4.0  ortho=True  | parent: ?
+CameraStamp depth=6.0  ortho=False | parent: ?
+CAM      depth=3.0  ortho=True  | parent: ?
+
+=== GUI subtree ===
+GUI                  layer=0   | 4
+  CAM                  layer=14  | 4, Camera
+  PartsOrder           layer=0   | 4
+  Crosshair            layer=0   | 4, 131
+  Icons                layer=0   | 4, ?
+    GUITexture           layer=0   | 4, 131
+  Indicators           layer=0   | 4
+    Mode                 layer=14  | 4, MeshFilter[rallybanner1], 23
+    Fluids               layer=14  | 4
+    Partname             layer=14  | 4, 23, TextMesh['PART NAME'], ?
+    Interaction          layer=14  | 4, 23, TextMesh['INTERACTION'], ?
+    RallyCountdown       layer=14  | 4, 23, TextMesh[''], ?
+    Gear                 layer=14  | 4, 23, TextMesh['n'], ?
+    Subtitles            layer=14  | 4, 23, TextMesh[''], ?
+    TaxiGUI              layer=14  | 4, 23, TextMesh[''], ?
+  HUD                  layer=0   | 4, ?
+    DRMpink              layer=14  | 4, MeshFilter[rallybanner1], 23
+    Mortal               layer=0   | 4
+    Day                  layer=0   | 4
+    Thrist               layer=0   | 4
+    Hunger               layer=0   | 4
+    Stress               layer=0   | 4
+    Urine                layer=0   | 4
+    Fatigue              layer=0   | 4
+    Dirty                layer=0   | 4
+    Money                layer=0   | 4
+    Bodytemp             layer=0   | 4
+    Sweat                layer=0   | 4
+    Jailtime             layer=0   | 4
+    FPS                  layer=0   | 4
+    Temp                 layer=0   | 4
+    Debug                layer=14  | 4
+
+=== HUD subtree (if separate) ===
