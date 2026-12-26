@@ -35,7 +35,7 @@ $csc = @(
 ) | Where-Object { Test-Path $_ } | Select-Object -First 1
 if (-not $csc) { throw "csc.exe not found" }
 
-$refs = @("mscorlib.dll","System.dll","System.Core.dll","UnityEngine.dll","UnityEngine.UI.dll","PlayMaker.dll","MSCLoader.dll","Assembly-CSharp.dll")
+$refs = @("mscorlib.dll","System.dll","System.Core.dll","UnityEngine.dll","UnityEngine.UI.dll","Unity.TextMeshPro.dll","PlayMaker.dll","MSCLoader.dll","Assembly-CSharp.dll")
 $argList = @("/nologo","/noconfig","/target:library","/nostdlib+","/langversion:6","/optimize+","/platform:anycpu","/out:$dll")
 foreach ($r in $refs) {
     $p = Join-Path $managed $r
